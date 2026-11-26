@@ -202,27 +202,36 @@ def main() -> None:
             print(f"     • {p}")
 
     status = run_git(["status", "--porcelain"]).stdout.strip()
-    if not status:
+    branch_status = run_git(["status", "-sb"], check=False).stdout.strip()
+    has_unpushed = "ahead " in branch_status
+
+    if not status and not has_unpushed:
         print("\n✅ 当前没有任何改动需要发布，网站已是最新状态。")
         return
 
-    print("\n📝 待发布改动：")
-    for line in status.splitlines():
-        print(f"   {line}")
+    if status:
+        print("\n📝 待发布改动：")
+        for line in status.splitlines():
+            print(f"   {line}")
 
-    if dry_run:
-        print("\n🔍 [dry-run] 已完成导航与统计同步，未执行 git 提交与推送。")
-        return
+        if dry_run:
+            print("\n🔍 [dry-run] 已完成导航与统计同步，未执行 git 提交与推送。")
+            return
 
-    commit_msg = build_commit_message(custom_msg, added, status)
-    print(f"\n🚀 正在提交并推送到 GitHub（{commit_msg}）...")
+        commit_msg = build_commit_message(custom_msg, added, status)
+        print(f"\n🚀 正在提交并推送到 GitHub（{commit_msg}）...")
 
-    run_git(["add", "."])
-    commit_res = run_git(["commit", "-m", commit_msg], check=False)
-    if commit_res.returncode != 0:
-        print("❌ git commit 失败：")
-        print(commit_res.stdout or commit_res.stderr)
-        sys.exit(1)
+        run_git(["add", "."])
+        commit_res = run_git(["commit", "-m", commit_msg], check=False)
+        if commit_res.returncode != 0:
+            print("❌ git commit 失败：")
+            print(commit_res.stdout or commit_res.stderr)
+            sys.exit(1)
+    else:
+        if dry_run:
+            print("\n🔍 [dry-run] 本地已有待推送的提交，未执行推送。")
+            return
+        print("\n🚀 检测到本地已有提交尚未推送，正在推送到 GitHub...")
 
     # 强制使用 HTTP/1.1 + 大缓冲区，避免本地代理下出现 HTTP 400 或 HTTP/2 卡死
     push_res = subprocess.run(
