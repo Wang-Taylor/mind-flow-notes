@@ -4,7 +4,7 @@
   <!-- 顶部编辑栏 -->
   <div class="mf-topbar">
     <span class="mf-topbar__brand">MindFlowIO · 个人阅读与思考归档</span>
-    <span class="mf-topbar__meta">共收录 92 篇笔记 · 8 个专题</span>
+    <span class="mf-topbar__meta">共收录 93 篇笔记 · 8 个专题</span>
   </div>
 
   <!-- 核心首屏：左 62% 编辑导览 + 右 38% 墨黑精选卡 -->
@@ -45,7 +45,7 @@
       <!-- 知识库数据概览 -->
       <div class="mf-stats">
         <div class="mf-stat">
-          <div class="mf-stat__num">92</div>
+          <div class="mf-stat__num">93</div>
           <div class="mf-stat__label">篇读书与思考</div>
           <div class="mf-stat__sub">持续归档整理</div>
         </div>
@@ -60,7 +60,7 @@
           <div class="mf-stat__sub">巴菲特、芒格等</div>
         </div>
         <div class="mf-stat">
-          <div class="mf-stat__num">20</div>
+          <div class="mf-stat__num">21</div>
           <div class="mf-stat__label">篇哲学思考</div>
           <div class="mf-stat__sub">认知与意义</div>
         </div>
@@ -115,7 +115,7 @@
       <a class="mf-cat" href="哲学思考/2023.12.01 反脆弱/">
         <div class="mf-cat__top">
           <span class="mf-cat__title">哲学思考</span>
-          <span class="mf-cat__count">20 篇</span>
+          <span class="mf-cat__count">21 篇</span>
         </div>
         <p class="mf-cat__desc">反脆弱、臣服实验、庄子、注意力、意义与理性决策原理</p>
         <span class="mf-cat__link">进入专题 ↗</span>
