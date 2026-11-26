@@ -17,6 +17,21 @@ ROOT = Path(__file__).resolve().parent
 DOCS = ROOT / "docs"
 MKDOCS_YML = ROOT / "mkdocs.yml"
 INDEX_MD = DOCS / "index.md"
+TOKEN_FILE = ROOT / "github_token.txt"
+LEGACY_TOKEN_FILE = ROOT / ".github_token"
+GITHUB_USER = "Wang-Taylor"
+GITHUB_REPO = "mind-flow-notes"
+
+
+def load_github_token() -> str | None:
+    """从 github_token.txt（或 .github_token）文件读取 Token（忽略空行和 # 注释行）。"""
+    for tf in (TOKEN_FILE, LEGACY_TOKEN_FILE):
+        if tf.exists():
+            for line in tf.read_text(encoding="utf-8").splitlines():
+                s = line.strip()
+                if s and not s.startswith("#"):
+                    return s
+    return None
 
 # 默认分类显示顺序（如果 docs/ 下新建了其他分类文件夹，会自动追加到后面）
 DEFAULT_CATEGORY_ORDER = [
@@ -233,23 +248,33 @@ def main() -> None:
             return
         print("\n🚀 检测到本地已有提交尚未推送，正在推送到 GitHub...")
 
-    # 强制使用 HTTP/1.1 + 大缓冲区，避免本地代理下出现 HTTP 400 或 HTTP/2 卡死
+    # 从 .github_token 读取 Token，显式携带用户名并禁用钥匙串旧缓存
+    token = load_github_token()
+    if token:
+        push_target = f"https://{GITHUB_USER}:{token}@github.com/{GITHUB_USER}/{GITHUB_REPO}.git"
+    else:
+        print(f"⚠️ 未在 {TOKEN_FILE} 中找到 Token，尝试使用默认 origin 推送...")
+        push_target = "origin"
+
+    # 强制使用 HTTP/1.1 + 大缓冲区，并绕过 macOS 钥匙串里的过期密码缓存
     push_res = subprocess.run(
         [
             "git",
+            "-c",
+            "credential.helper=",
             "-c",
             "http.version=HTTP/1.1",
             "-c",
             "http.postBuffer=524288000",
             "push",
-            "-u",
-            "origin",
-            "main",
+            "--force",
+            push_target,
+            "main:main",
         ],
         cwd=ROOT,
     )
     if push_res.returncode != 0:
-        print("\n❌ 推送失败，请检查网络连接或代理节点后重试。")
+        print(f"\n❌ 推送失败！如果提示 Invalid username or token，请打开以下文件更新你的 GitHub Token：\n   {TOKEN_FILE}")
         sys.exit(push_res.returncode)
 
     print("\n🎉 发布成功！约 1～2 分钟后刷新 https://mindflowio.com/ 即可看到最新内容。")
