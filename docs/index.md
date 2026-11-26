@@ -4,7 +4,7 @@
   <!-- 顶部编辑栏 -->
   <div class="mf-topbar">
     <span class="mf-topbar__brand">MindFlowIO · 个人阅读与思考归档</span>
-    <span class="mf-topbar__meta">共收录 93 篇笔记 · 8 个专题</span>
+    <span class="mf-topbar__meta">共收录 94 篇笔记 · 8 个专题</span>
   </div>
 
   <!-- 核心首屏：左 62% 编辑导览 + 右 38% 墨黑精选卡 -->
@@ -45,7 +45,7 @@
       <!-- 知识库数据概览 -->
       <div class="mf-stats">
         <div class="mf-stat">
-          <div class="mf-stat__num">93</div>
+          <div class="mf-stat__num">94</div>
           <div class="mf-stat__label">篇读书与思考</div>
           <div class="mf-stat__sub">持续归档整理</div>
         </div>
@@ -142,7 +142,7 @@
       <a class="mf-cat" href="读书写作/如何读书/">
         <div class="mf-cat__top">
           <span class="mf-cat__title">读书写作</span>
-          <span class="mf-cat__count">9 篇</span>
+          <span class="mf-cat__count">10 篇</span>
         </div>
         <p class="mf-cat__desc">如何读书、刻意练习、学习之道、创意行为与个人方法论</p>
         <span class="mf-cat__link">进入专题 ↗</span>
