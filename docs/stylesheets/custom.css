@@ -955,3 +955,163 @@ button:hover .mf-arrow {
     grid-template-columns: 1fr;
   }
 }
+
+/* ===== 12. 经方辨证底层架构图（纯 CSS 出版物信息图，零外部依赖） ===== */
+.jf-arch {
+  margin: 1.4rem 0 1.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.jf-arch__node {
+  background: var(--paper-elevated);
+  border: 1px solid var(--line-hairline);
+  padding: 0.9rem 1.15rem;
+}
+
+.jf-arch__node--dark {
+  background: var(--card-dark-bg);
+  border-color: var(--card-dark-bg);
+  color: var(--card-dark-title);
+}
+
+.jf-arch__node--accent {
+  border: 1.5px solid var(--vermilion);
+  background: var(--vermilion-soft);
+}
+
+.jf-arch__kicker {
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--vermilion);
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+
+.jf-arch__node--dark .jf-arch__kicker {
+  color: #e2725b;
+}
+
+.jf-arch__heading {
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ink-strong);
+  margin: 0;
+}
+
+.jf-arch__node--dark .jf-arch__heading {
+  color: var(--card-dark-title);
+}
+
+.jf-arch__sub {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  margin: 0.2rem 0 0 !important;
+  line-height: 1.55;
+}
+
+.jf-arch__node--dark .jf-arch__sub {
+  color: var(--card-dark-text);
+}
+
+.jf-arch__arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 1.55rem;
+  color: var(--ink-faint);
+  font-size: 0.85rem;
+  position: relative;
+}
+
+.jf-arch__arrow::before {
+  content: "";
+  width: 1px;
+  height: 100%;
+  background: var(--line-strong);
+  opacity: 0.35;
+}
+
+.jf-arch__arrow span {
+  position: absolute;
+  background: var(--paper-bg);
+  padding: 0 0.45rem;
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.jf-arch__cols-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-top: 0.65rem;
+}
+
+.jf-arch__cols-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-top: 0.65rem;
+}
+
+.jf-arch__card {
+  background: var(--paper-bg);
+  border: 1px solid var(--line-hairline);
+  padding: 0.7rem 0.8rem;
+}
+
+.jf-arch__card-tag {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.08rem 0.4rem;
+  margin-bottom: 0.35rem;
+  border: 1px solid var(--line-hairline);
+  background: var(--paper-surface);
+  color: var(--ink-strong);
+}
+
+.jf-arch__card-tag--yin {
+  color: #2c4a70;
+  border-color: rgba(44, 74, 112, 0.35);
+}
+
+[data-md-color-scheme="slate"] .jf-arch__card-tag--yin {
+  color: #7ea7d8;
+}
+
+.jf-arch__card-tag--yang {
+  color: var(--vermilion);
+  border-color: rgba(168, 50, 31, 0.35);
+}
+
+.jf-arch__card-title {
+  font-family: var(--font-serif);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink-strong);
+  margin-bottom: 0.25rem;
+}
+
+.jf-arch__card-desc {
+  font-size: 0.75rem;
+  line-height: 1.55;
+  color: var(--ink-muted);
+  margin: 0 !important;
+}
+
+@media screen and (max-width: 960px) {
+  .jf-arch__cols-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media screen and (max-width: 640px) {
+  .jf-arch__cols-4,
+  .jf-arch__cols-3 {
+    grid-template-columns: 1fr;
+  }
+}
