@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>刘希彦伤寒论方证对应模型 · MindFlowIO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="jf-app" id="jfApp">
+    <header class="jf-header">
+      <div class="jf-title-wrap">
+        <span class="jf-kicker">MindFlowIO · 古中医经方推演工作台</span>
+        <h1 class="jf-title">刘希彦伤寒论方证对应模型</h1>
+        <p class="jf-subtitle">核心心法一：脉上阴阳寒热三分法（0–4–6–10） · 核心心法二：无定法排证模型（取大局）</p>
+      </div>
+      <div class="jf-toolbar">
+        <button class="jf-btn" id="btnTheme" type="button" title="切换暖纸/暖墨主题">切换深浅</button>
+        <button class="jf-btn" id="btnReset" type="button">重置清空</button>
+        <button class="jf-btn jf-btn--primary" id="btnCopy" type="button">复制 Markdown 推演</button>
+      </div>
+    </header>
+
+    <section class="jf-presets" aria-label="经典案例一键演练">
+      <span class="jf-presets__label">课堂经典演练：</span>
+      <div id="presetList" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+    </section>
+
+    <div class="jf-grid">
+      <!-- 左侧：轻量化输入勾选区 -->
+      <div class="jf-panel">
+        <!-- 第一步：脉象与舌象 -->
+        <section class="jf-section">
+          <div class="jf-section__head">
+            <h2 class="jf-section__title"><span class="jf-step-badge">1</span>脉象与舌象（阴阳寒热三分法）</h2>
+            <span class="jf-section__hint">判断阴阳，脉上准；舌象佐证</span>
+          </div>
+
+          <div class="jf-slider-box">
+            <div class="jf-slider-top">
+              <label class="jf-slider-label" for="pulseScore">六部脉综合评分（重点沉取双手尺脉）</label>
+              <span class="jf-slider-value" id="pulseScoreVal">5.0 分 · 居中</span>
+            </div>
+            <input class="jf-range" id="pulseScore" type="range" min="0" max="10" step="0.5" value="5" />
+            <div class="jf-scale-marks">
+              <span>0–4 阴寒证（扶阳）</span>
+              <span>4–6 居中脉</span>
+              <span>6–10 阳热证（禁热药）</span>
+            </div>
+          </div>
+
+          <div class="jf-group">
+            <div class="jf-group__label">
+              <span>脉象特征（多选・居中脉自动四维微调）</span>
+              <span id="pulseCount" style="font-weight:400;color:var(--ink-faint);">未选</span>
+            </div>
+            <div class="jf-tags" id="pulseTags"></div>
+            <label class="jf-toggle-row">
+              <input type="checkbox" id="isAcuteExterior" />
+              <span><strong>急性外感 / 感冒发烧</strong>（触发「假热脉」规则：脉快不作数，看力度与充实度）</span>
+            </label>
+          </div>
+
+          <div class="jf-group" style="margin-top:12px;">
+            <div class="jf-group__label"><span>舌诊佐证（质地为主，颜色次之）</span></div>
+            <div class="jf-tongue-grid">
+              <div class="jf-select-wrap">
+                <label for="tongueBody">舌质（首要）</label>
+                <select class="jf-select" id="tongueBody">
+                  <option value="normal">正常 / 适中</option>
+                  <option value="tender_loose">稀松嫩滑（偏津液虚）</option>
+                  <option value="full_rough">饱满粗糙（偏热偏实）</option>
+                </select>
+              </div>
+              <div class="jf-select-wrap">
+                <label for="tongueColor">舌色</label>
+                <select class="jf-select" id="tongueColor">
+                  <option value="normal">正常淡红 / 暗红</option>
+                  <option value="pale">色白（气血不足）</option>
+                  <option value="bright_red">明亮鲜红（指向热）</option>
+                </select>
+              </div>
+              <div class="jf-select-wrap">
+                <label for="tongueCoat">舌苔</label>
+                <select class="jf-select" id="tongueCoat">
+                  <option value="normal">正常薄苔</option>
+                  <option value="thick_greasy">厚腻（肠胃不干净）</option>
+                  <option value="peeled_cracked">斑驳缺损 / 裂痕（大虚）</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 第二步：当前症状与淤堵勾选 -->
+        <section class="jf-section">
+          <div class="jf-section__head">
+            <h2 class="jf-section__title"><span class="jf-step-badge">2</span>勾选当下症状（排病渠道与淤堵）</h2>
+            <span class="jf-section__hint" id="symCount">已选 0 项</span>
+          </div>
+          <div id="symptomGroups"></div>
+        </section>
+      </div>
+
+      <!-- 右侧：实时推演面板 -->
+      <aside class="jf-panel jf-panel--sticky" aria-live="polite">
+        <div class="jf-result-header">
+          <h2 class="jf-result-header__title">无定法排证 · 实时推演</h2>
+          <span class="jf-zone-pill jf-zone-pill--neutral" id="zonePill">居中脉</span>
+        </div>
+        <div class="jf-section" id="resultBody"></div>
+      </aside>
+    </div>
+
+    <footer class="jf-footer-note">
+      <strong>理论学习免责声明：</strong>本工具依据刘希彦《伤寒论》课程笔记与药物剂量表构建，仅用于古中医经方辨证逻辑学习与课堂案例演练，<strong>不替代执业中医师临床面诊与处方</strong>。附子、麻黄、大黄、芒硝、细辛等药物须严格遵医嘱与《中国药典》规范使用。
+    </footer>
+  </div>
+
+  <div class="jf-toast" id="toast">已复制到剪贴板</div>
+
+  <script src="./engine.js"></script>
+  <script>
+    (function () {
+      const E = window.JingfangEngine;
+
+      const state = {
+        pulseScore: 5.0,
+        pulseTags: new Set(),
+        isAcuteExterior: false,
+        tongueBody: "normal",
+        tongueColor: "normal",
+        tongueCoat: "normal",
+        symptoms: new Set()
+      };
+
+      const elPulseScore = document.getElementById("pulseScore");
+      const elPulseScoreVal = document.getElementById("pulseScoreVal");
+      const elPulseTags = document.getElementById("pulseTags");
+      const elPulseCount = document.getElementById("pulseCount");
+      const elAcute = document.getElementById("isAcuteExterior");
+      const elTongueBody = document.getElementById("tongueBody");
+      const elTongueColor = document.getElementById("tongueColor");
+      const elTongueCoat = document.getElementById("tongueCoat");
+      const elSymGroups = document.getElementById("symptomGroups");
+      const elSymCount = document.getElementById("symCount");
+      const elPresetList = document.getElementById("presetList");
+      const elResultBody = document.getElementById("resultBody");
+      const elZonePill = document.getElementById("zonePill");
+      const elToast = document.getElementById("toast");
+
+      let lastResult = null;
+
+      function syncThemeFromParent() {
+        try {
+          const urlTheme = new URLSearchParams(window.location.search).get("theme");
+          if (urlTheme === "slate" || urlTheme === "default") {
+            document.documentElement.setAttribute("data-theme", urlTheme);
+            return;
+          }
+          if (window.parent && window.parent !== window) {
+            const parentScheme = window.parent.document.body.getAttribute("data-md-color-scheme");
+            if (parentScheme) {
+              document.documentElement.setAttribute("data-theme", parentScheme);
+            }
+          }
+        } catch (_) {}
+      }
+
+      window.addEventListener("message", function (ev) {
+        if (ev.data && ev.data.type === "mindflow-theme" && ev.data.scheme) {
+          document.documentElement.setAttribute("data-theme", ev.data.scheme);
+        }
+      });
+
+      function notifyHeight() {
+        try {
+          if (window.parent && window.parent !== window) {
+            const h = document.documentElement.scrollHeight;
+            window.parent.postMessage({ type: "jingfang-resize", height: h }, "*");
+          }
+        } catch (_) {}
+      }
+
+      function showToast(msg) {
+        elToast.textContent = msg;
+        elToast.classList.add("is-visible");
+        setTimeout(() => elToast.classList.remove("is-visible"), 2000);
+      }
+
+      function renderControls() {
+        // Presets
+        elPresetList.innerHTML = "";
+        E.PRESETS.forEach((p) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "jf-preset-chip";
+          btn.textContent = p.name;
+          btn.addEventListener("click", () => applyPreset(p.state));
+          elPresetList.appendChild(btn);
+        });
+
+        // Pulse tags
+        elPulseTags.innerHTML = "";
+        E.PULSE_OPTIONS.forEach((opt) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "jf-tag";
+          btn.dataset.id = opt.id;
+          btn.textContent = opt.label;
+          btn.addEventListener("click", () => {
+            if (state.pulseTags.has(opt.id)) state.pulseTags.delete(opt.id);
+            else state.pulseTags.add(opt.id);
+            syncControlUI();
+            renderResult();
+          });
+          elPulseTags.appendChild(btn);
+        });
+
+        // Symptom groups
+        elSymGroups.innerHTML = "";
+        E.SYMPTOM_GROUPS.forEach((grp) => {
+          const wrap = document.createElement("div");
+          wrap.className = "jf-sym-category";
+          wrap.innerHTML = `
+            <div class="jf-sym-cat-head">
+              <span class="jf-sym-cat-title">${grp.title}</span>
+              <span class="jf-sym-cat-sub">${grp.sub}</span>
+            </div>
+            <div class="jf-tags"></div>
+          `;
+          const tagsBox = wrap.querySelector(".jf-tags");
+          grp.items.forEach((item) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "jf-tag" + (item.danger ? " jf-tag--danger" : "") + (item.key ? " jf-tag--key" : "");
+            btn.dataset.sym = item.id;
+            btn.textContent = item.label;
+            btn.addEventListener("click", () => {
+              if (state.symptoms.has(item.id)) state.symptoms.delete(item.id);
+              else state.symptoms.add(item.id);
+              syncControlUI();
+              renderResult();
+            });
+            tagsBox.appendChild(btn);
+          });
+          elSymGroups.appendChild(wrap);
+        });
+      }
+
+      function syncControlUI() {
+        elPulseScore.value = state.pulseScore;
+        const zoneWord = state.pulseScore < 4 ? "阴寒" : state.pulseScore > 6 ? "阳热" : "居中";
+        elPulseScoreVal.textContent = `${state.pulseScore.toFixed(1)} 分 · ${zoneWord}`;
+        elPulseCount.textContent = state.pulseTags.size ? `已选 ${state.pulseTags.size} 项` : "未选";
+        elSymCount.textContent = `已选 ${state.symptoms.size} 项`;
+        elAcute.checked = state.isAcuteExterior;
+        elTongueBody.value = state.tongueBody;
+        elTongueColor.value = state.tongueColor;
+        elTongueCoat.value = state.tongueCoat;
+
+        elPulseTags.querySelectorAll(".jf-tag").forEach((b) => {
+          b.classList.toggle("is-active", state.pulseTags.has(b.dataset.id));
+        });
+        elSymGroups.querySelectorAll(".jf-tag").forEach((b) => {
+          b.classList.toggle("is-active", state.symptoms.has(b.dataset.sym));
+        });
+      }
+
+      function applyPreset(pState) {
+        state.pulseScore = pState.pulseScore;
+        state.pulseTags = new Set(pState.pulseTags);
+        state.isAcuteExterior = pState.isAcuteExterior;
+        state.tongueBody = pState.tongueBody;
+        state.tongueColor = pState.tongueColor;
+        state.tongueCoat = pState.tongueCoat;
+        state.symptoms = new Set(pState.symptoms);
+        syncControlUI();
+        renderResult();
+        showToast("已载入经典案例");
+      }
+
+      function resetAll() {
+        state.pulseScore = 5.0;
+        state.pulseTags.clear();
+        state.isAcuteExterior = false;
+        state.tongueBody = "normal";
+        state.tongueColor = "normal";
+        state.tongueCoat = "normal";
+        state.symptoms.clear();
+        syncControlUI();
+        renderResult();
+      }
+
+      function renderResult() {
+        const res = E.infer({
+          pulseScore: state.pulseScore,
+          pulseTags: Array.from(state.pulseTags),
+          isAcuteExterior: state.isAcuteExterior,
+          tongueBody: state.tongueBody,
+          tongueColor: state.tongueColor,
+          tongueCoat: state.tongueCoat,
+          symptoms: Array.from(state.symptoms)
+        });
+        lastResult = res;
+
+        elZonePill.className = "jf-zone-pill " + res.zonePillClass;
+        elZonePill.textContent = res.zoneLabel;
+
+        let html = "";
+
+        if (res.alerts.length) {
+          html += '<div class="jf-alerts">';
+          res.alerts.forEach((a) => {
+            const cls = a.level === "warn" ? "jf-alert--warn" : a.level === "info" ? "jf-alert--info" : "";
+            html += `<div class="jf-alert ${cls}"><strong>${a.title}：</strong>${a.text}</div>`;
+          });
+          html += "</div>";
+        }
+
+        if (res.empty) {
+          html += `
+            <div class="jf-empty">
+              <strong>请勾选左侧症状开始推演</strong>
+              <p style="margin:0;">当前脉舌校准分：<code>${res.adjustedScore} 分</code>（${res.zoneLabel}）${res.imbalances.length ? " · 能量失衡：" + res.imbalances.join("、") : ""}</p>
+              <p style="margin:6px 0 0;">也可以点击上方「课堂经典演练」快速体验同证异脉推演。</p>
+            </div>
+          `;
+          elResultBody.innerHTML = html;
+          notifyHeight();
+          return;
+        }
+
+        const maxChan = Math.max(res.channelPct.ext, res.channelPct.half, res.channelPct.int);
+
+        html += `
+          <div class="jf-summary-grid">
+            <div class="jf-metric">
+              <div class="jf-metric__label">六经归属 / 渠道</div>
+              <div class="jf-metric__val">${res.meridian}</div>
+            </div>
+            <div class="jf-metric">
+              <div class="jf-metric__label">脉舌校准分 & 失衡态</div>
+              <div class="jf-metric__val">${res.adjustedScore} 分${res.imbalances.length ? " · " + res.imbalances[0] : " · 无明显失衡"}</div>
+            </div>
+          </div>
+
+          <div class="jf-channel-bars">
+            <div class="jf-bar-row">
+              <span>表位渠道</span>
+              <div class="jf-bar-track"><div class="jf-bar-fill ${res.channelPct.ext === maxChan && maxChan > 0 ? "jf-bar-fill--dominant" : ""}" style="width:${res.channelPct.ext}%"></div></div>
+              <span style="text-align:right;font-family:var(--font-mono);">${res.channelPct.ext}%</span>
+            </div>
+            <div class="jf-bar-row">
+              <span>半表半里</span>
+              <div class="jf-bar-track"><div class="jf-bar-fill ${res.channelPct.half === maxChan && maxChan > 0 ? "jf-bar-fill--dominant" : ""}" style="width:${res.channelPct.half}%"></div></div>
+              <span style="text-align:right;font-family:var(--font-mono);">${res.channelPct.half}%</span>
+            </div>
+            <div class="jf-bar-row">
+              <span>里位渠道</span>
+              <div class="jf-bar-track"><div class="jf-bar-fill ${res.channelPct.int === maxChan && maxChan > 0 ? "jf-bar-fill--dominant" : ""}" style="width:${res.channelPct.int}%"></div></div>
+              <span style="text-align:right;font-family:var(--font-mono);">${res.channelPct.int}%</span>
+            </div>
+          </div>
+
+          <div class="jf-formula-card">
+            <h3 class="jf-formula-name">${res.formulaName}</h3>
+            <div class="jf-formula-meta"><strong>第一大局：</strong>${res.bigPicture}<br/>${res.formulaDesc}</div>
+            <div class="jf-herb-list">
+              ${res.herbs
+                .map(
+                  (h) => `
+                <div class="jf-herb-item">
+                  <div>
+                    <div class="jf-herb-left">
+                      <span class="jf-herb-name">${h.name}</span>
+                      <span class="jf-nature jf-nature--${h.group}">${h.nature}</span>
+                    </div>
+                    ${h.prep ? `<div class="jf-herb-note">${h.prep}</div>` : ""}
+                  </div>
+                  <span class="jf-herb-dose">${h.dose}</span>
+                </div>`
+                )
+                .join("")}
+            </div>
+          </div>
+        `;
+
+        if (res.adjunctNotes.length) {
+          html += `
+            <div class="jf-group">
+              <div class="jf-group__label"><span>随证加味与煎服要点</span></div>
+              <ul class="jf-logic-list">${res.adjunctNotes.map((n) => `<li>${n}</li>`).join("")}</ul>
+            </div>
+          `;
+        }
+
+        if (res.reasoning.length) {
+          html += `
+            <div class="jf-group" style="margin-top:10px;">
+              <div class="jf-group__label"><span>大局推导路径</span></div>
+              <ul class="jf-logic-list">${res.reasoning.map((r) => `<li>${r}</li>`).join("")}</ul>
+            </div>
+          `;
+        }
+
+        elResultBody.innerHTML = html;
+        notifyHeight();
+      }
+
+      function buildMarkdownSummary() {
+        if (!lastResult || lastResult.empty) {
+          return "尚未勾选症状，暂无推演结果。";
+        }
+        const symLabelMap = {};
+        E.SYMPTOM_GROUPS.forEach((g) => g.items.forEach((i) => (symLabelMap[i.id] = i.label)));
+        const pulseLabelMap = {};
+        E.PULSE_OPTIONS.forEach((p) => (pulseLabelMap[p.id] = p.label));
+
+        const lines = [
+          `## 伤寒论方证推演记录（刘希彦体系）`,
+          `- **脉象评分**：${state.pulseScore.toFixed(1)} 分（校准 ${lastResult.adjustedScore} 分 → ${lastResult.zoneLabel}）`,
+          `- **脉象特征**：${state.pulseTags.size ? Array.from(state.pulseTags).map((id) => pulseLabelMap[id]).join("、") : "未标注"}${state.isAcuteExterior ? "（急性外感：脉快不作数）" : ""}`,
+          `- **已选症状**：${Array.from(state.symptoms).map((id) => symLabelMap[id]).join("、")}`,
+          `- **六经与大局**：${lastResult.meridian} ｜ ${lastResult.bigPicture}`,
+          `- **排病渠道占比**：表 ${lastResult.channelPct.ext}% / 半表半里 ${lastResult.channelPct.half}% / 里 ${lastResult.channelPct.int}%`,
+          `- **推荐经方**：**${lastResult.formulaName}**`,
+          `- **参考药味与剂量**：`,
+          ...lastResult.herbs.map((h) => `  - ${h.name}（${h.nature}）${h.dose}${h.prep ? ` — ${h.prep}` : ""}`),
+          ...(lastResult.alerts.length ? [`- **安全红线提醒**：`, ...lastResult.alerts.map((a) => `  - 【${a.title}】${a.text}`)] : []),
+          ``,
+          `> 仅供经方学习推演参考，不替代执业中医师临床面诊。`
+        ];
+        return lines.join("\n");
+      }
+
+      // Bind events
+      elPulseScore.addEventListener("input", () => {
+        state.pulseScore = parseFloat(elPulseScore.value);
+        syncControlUI();
+        renderResult();
+      });
+      elAcute.addEventListener("change", () => {
+        state.isAcuteExterior = elAcute.checked;
+        renderResult();
+      });
+      elTongueBody.addEventListener("change", () => {
+        state.tongueBody = elTongueBody.value;
+        renderResult();
+      });
+      elTongueColor.addEventListener("change", () => {
+        state.tongueColor = elTongueColor.value;
+        renderResult();
+      });
+      elTongueCoat.addEventListener("change", () => {
+        state.tongueCoat = elTongueCoat.value;
+        renderResult();
+      });
+      document.getElementById("btnReset").addEventListener("click", resetAll);
+      document.getElementById("btnTheme").addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme") === "slate" ? "default" : "slate";
+        document.documentElement.setAttribute("data-theme", cur);
+      });
+      document.getElementById("btnCopy").addEventListener("click", () => {
+        const md = buildMarkdownSummary();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(md).then(() => showToast("已复制 Markdown 辨证摘要"));
+        } else {
+          showToast("当前环境不支持自动复制");
+        }
+      });
+
+      syncThemeFromParent();
+      renderControls();
+      syncControlUI();
+      renderResult();
+      window.addEventListener("resize", notifyHeight);
+    })();
+  </script>
+</body>
+</html>

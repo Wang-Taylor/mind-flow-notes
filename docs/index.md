@@ -4,7 +4,7 @@
   <!-- 顶部编辑栏 -->
   <div class="mf-topbar">
     <span class="mf-topbar__brand">MindFlowIO · 个人阅读与思考归档</span>
-    <span class="mf-topbar__meta">共收录 94 篇笔记 · 8 个专题</span>
+    <span class="mf-topbar__meta">共收录 101 篇笔记 · 9 个专题</span>
   </div>
 
   <!-- 核心首屏：左 62% 编辑导览 + 右 38% 墨黑精选卡 -->
@@ -35,6 +35,7 @@
       <!-- 高频主题直达 -->
       <div class="mf-tags">
         <span class="mf-tags__label">常读主题</span>
+        <a class="mf-tag" href="经方医学/01-方证对应模型/">伤寒论方证模型</a>
         <a class="mf-tag" href="投资金融/芒格传/">芒格思维</a>
         <a class="mf-tag" href="哲学思考/2023.12.01 反脆弱/">反脆弱</a>
         <a class="mf-tag" href="投资金融/纳瓦尔宝典/">纳瓦尔宝典</a>
@@ -45,12 +46,12 @@
       <!-- 知识库数据概览 -->
       <div class="mf-stats">
         <div class="mf-stat">
-          <div class="mf-stat__num">94</div>
+          <div class="mf-stat__num">101</div>
           <div class="mf-stat__label">篇读书与思考</div>
           <div class="mf-stat__sub">持续归档整理</div>
         </div>
         <div class="mf-stat">
-          <div class="mf-stat__num">8</div>
+          <div class="mf-stat__num">9</div>
           <div class="mf-stat__label">个知识专题</div>
           <div class="mf-stat__sub">跨学科体系</div>
         </div>
@@ -100,7 +101,7 @@
   <section class="mf-section">
     <div class="mf-section__head">
       <h2 class="mf-section__title">专题索引</h2>
-      <span class="mf-section__sub">按主题系统浏览全部 8 个分类</span>
+      <span class="mf-section__sub">按主题系统浏览全部 9 个分类</span>
     </div>
     <div class="mf-cat-grid">
       <a class="mf-cat" href="投资金融/巴菲特致股东的信/">
@@ -172,6 +173,15 @@
           <span class="mf-cat__count">4 篇</span>
         </div>
         <p class="mf-cat__desc">生命健康管理、饮食营养观察与长期精力维护实践</p>
+        <span class="mf-cat__link">进入专题 ↗</span>
+      </a>
+
+      <a class="mf-cat" href="经方医学/00-经方知识库总览/">
+        <div class="mf-cat__top">
+          <span class="mf-cat__title">经方医学</span>
+          <span class="mf-cat__count">7 篇</span>
+        </div>
+        <p class="mf-cat__desc">刘希彦伤寒论阴阳三分法、无定法排证模型、六经方证与交互式方证推演工具</p>
         <span class="mf-cat__link">进入专题 ↗</span>
       </a>
     </div>

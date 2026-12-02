@@ -50,7 +50,11 @@ markdown_extensions:
       pygments_lang_class: true
   - pymdownx.inlinehilite
   - pymdownx.snippets
-  - pymdownx.superfences
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
   - pymdownx.tasklist:
       custom_checkbox: true
   - pymdownx.tabbed:
@@ -106,6 +110,14 @@ nav:
     - 国内代理: 健康生活/国内代理.md
     - 美国骨汤市场: 健康生活/美国骨汤市场.md
     - 高维生命健康架构师: 健康生活/高维生命健康架构师.md
+  - 经方医学:
+    - 经方知识库总览: 经方医学/00-经方知识库总览.md
+    - 方证对应模型（交互版）: 经方医学/01-方证对应模型.md
+    - 核心心法与辨证体系: 经方医学/02-核心心法与辨证体系.md
+    - 六经方证总览与合方思路: 经方医学/03-六经方证总览.md
+    - 五大淤堵与常见证速查: 经方医学/04-五大淤堵与常见证速查.md
+    - 经方药物性味与临床剂量库: 经方医学/05-经方药物性味与临床剂量库.md
+    - 经典医案与问诊单模板: 经方医学/06-经典医案与问诊单模板.md
   - 历史社会:
     - 王树国校长说: 历史社会/王树国校长说.md
     - 百年未有之大变局: 历史社会/百年未有之大变局.md

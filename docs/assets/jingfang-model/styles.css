@@ -1,0 +1,752 @@
+/* ============================================================
+   刘希彦伤寒论方证对应模型 · 轻量化交互工作台
+   100% 适配 MindFlowIO Editorial Theme（暖纸出版物编辑风 + 暖墨深色模式）
+   ============================================================ */
+
+:root {
+  --font-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, Menlo, monospace;
+
+  --paper-bg: #f6f2e9;
+  --paper-surface: #efe9dc;
+  --paper-elevated: #faf7f0;
+  --ink-strong: #1b1a18;
+  --ink-body: #2d2a26;
+  --ink-muted: #6c655c;
+  --ink-faint: #968e83;
+  --line-hairline: #dcd4c5;
+  --line-strong: #1b1a18;
+
+  --vermilion: #a8321f;
+  --vermilion-hover: #8f2918;
+  --vermilion-soft: rgba(168, 50, 31, 0.08);
+
+  --jade: #2c6452;
+  --jade-soft: rgba(44, 100, 82, 0.1);
+  --indigo: #2c4a70;
+  --indigo-soft: rgba(44, 74, 112, 0.1);
+  --amber: #9b5b15;
+  --amber-soft: rgba(155, 91, 21, 0.11);
+
+  --radius: 2px;
+}
+
+[data-theme="slate"] {
+  --paper-bg: #161513;
+  --paper-surface: #1f1d1a;
+  --paper-elevated: #24221e;
+  --ink-strong: #f0ebe1;
+  --ink-body: #d6cfc2;
+  --ink-muted: #9b9488;
+  --ink-faint: #736d63;
+  --line-hairline: #2e2c28;
+  --line-strong: #6b655a;
+
+  --vermilion: #cf523c;
+  --vermilion-hover: #e0634d;
+  --vermilion-soft: rgba(207, 82, 60, 0.15);
+
+  --jade: #5aa38b;
+  --jade-soft: rgba(90, 163, 139, 0.15);
+  --indigo: #6b96c8;
+  --indigo-soft: rgba(107, 150, 200, 0.15);
+  --amber: #d89643;
+  --amber-soft: rgba(216, 150, 67, 0.16);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--paper-bg);
+  color: var(--ink-body);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.jf-app {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 18px 18px 28px;
+}
+
+/* 顶部栏 */
+.jf-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1.5px solid var(--line-strong);
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.jf-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.jf-kicker {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--vermilion);
+  font-weight: 600;
+}
+
+.jf-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink-strong);
+  letter-spacing: 0.02em;
+}
+
+.jf-subtitle {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.jf-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* 按钮 */
+.jf-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border: 1px solid var(--line-hairline);
+  background: var(--paper-elevated);
+  color: var(--ink-strong);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.jf-btn:hover {
+  border-color: var(--ink-strong);
+  background: var(--paper-surface);
+}
+
+.jf-btn--primary {
+  background: var(--ink-strong);
+  color: var(--paper-bg);
+  border-color: var(--ink-strong);
+}
+
+.jf-btn--primary:hover {
+  background: var(--vermilion);
+  border-color: var(--vermilion);
+  color: #faf7f0;
+}
+
+.jf-btn--accent {
+  border-color: var(--vermilion);
+  color: var(--vermilion);
+  background: var(--vermilion-soft);
+}
+
+.jf-btn--accent:hover {
+  background: var(--vermilion);
+  color: #faf7f0;
+}
+
+/* 案例条 */
+.jf-presets {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 9px 12px;
+  background: var(--paper-surface);
+  border: 1px solid var(--line-hairline);
+  margin-bottom: 16px;
+}
+
+.jf-presets__label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-right: 4px;
+}
+
+.jf-preset-chip {
+  padding: 4px 10px;
+  font-size: 12px;
+  border: 1px solid var(--line-hairline);
+  background: var(--paper-elevated);
+  color: var(--ink-body);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.jf-preset-chip:hover {
+  border-color: var(--vermilion);
+  color: var(--vermilion);
+}
+
+/* 主双栏布局 */
+.jf-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.jf-panel {
+  background: var(--paper-elevated);
+  border: 1px solid var(--line-hairline);
+  border-radius: var(--radius);
+}
+
+.jf-panel--sticky {
+  position: sticky;
+  top: 12px;
+}
+
+.jf-section {
+  padding: 15px 16px;
+  border-bottom: 1px solid var(--line-hairline);
+}
+
+.jf-section:last-child {
+  border-bottom: none;
+}
+
+.jf-section__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 11px;
+}
+
+.jf-section__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink-strong);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.jf-step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  background: var(--ink-strong);
+  color: var(--paper-bg);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: var(--radius);
+}
+
+.jf-section__hint {
+  font-size: 11.5px;
+  color: var(--ink-faint);
+}
+
+/* 脉力三分法滑块 */
+.jf-slider-box {
+  padding: 12px 13px;
+  background: var(--paper-surface);
+  border: 1px solid var(--line-hairline);
+  margin-bottom: 12px;
+}
+
+.jf-slider-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+}
+
+.jf-slider-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-strong);
+}
+
+.jf-slider-value {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--vermilion);
+}
+
+.jf-range {
+  width: 100%;
+  accent-color: var(--vermilion);
+  cursor: pointer;
+  margin: 4px 0 6px;
+}
+
+.jf-scale-marks {
+  display: grid;
+  grid-template-columns: 4fr 2fr 4fr;
+  font-size: 11px;
+  color: var(--ink-muted);
+  text-align: center;
+  border-top: 1px dashed var(--line-hairline);
+  padding-top: 5px;
+}
+
+.jf-scale-marks span:nth-child(1) { color: var(--indigo); }
+.jf-scale-marks span:nth-child(2) { color: var(--jade); font-weight: 600; }
+.jf-scale-marks span:nth-child(3) { color: var(--vermilion); }
+
+/* 复选标签组 */
+.jf-group {
+  margin-bottom: 12px;
+}
+
+.jf-group:last-child {
+  margin-bottom: 0;
+}
+
+.jf-group__label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.jf-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.jf-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 9px;
+  font-size: 12px;
+  border: 1px solid var(--line-hairline);
+  background: var(--paper-bg);
+  color: var(--ink-body);
+  border-radius: var(--radius);
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.12s ease;
+}
+
+.jf-tag:hover {
+  border-color: var(--ink-muted);
+}
+
+.jf-tag.is-active {
+  background: var(--ink-strong);
+  color: var(--paper-bg);
+  border-color: var(--ink-strong);
+  font-weight: 500;
+}
+
+.jf-tag--danger.is-active {
+  background: var(--vermilion);
+  border-color: var(--vermilion);
+  color: #faf7f0;
+}
+
+.jf-tag--key {
+  border-style: dashed;
+}
+
+/* 急性外感开关 */
+.jf-toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  margin-top: 8px;
+  background: var(--paper-bg);
+  border: 1px solid var(--line-hairline);
+  font-size: 12px;
+  color: var(--ink-body);
+  cursor: pointer;
+}
+
+.jf-toggle-row input {
+  accent-color: var(--vermilion);
+  cursor: pointer;
+}
+
+/* 舌象三列选择 */
+.jf-tongue-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.jf-select-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.jf-select-wrap label {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.jf-select {
+  width: 100%;
+  padding: 6px 8px;
+  font-size: 12px;
+  font-family: var(--font-sans);
+  background: var(--paper-bg);
+  color: var(--ink-strong);
+  border: 1px solid var(--line-hairline);
+  border-radius: var(--radius);
+}
+
+/* 症状分组折叠/清晰分区 */
+.jf-sym-category {
+  margin-bottom: 13px;
+  padding-bottom: 11px;
+  border-bottom: 1px dashed var(--line-hairline);
+}
+
+.jf-sym-category:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.jf-sym-cat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 7px;
+}
+
+.jf-sym-cat-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-strong);
+}
+
+.jf-sym-cat-sub {
+  font-size: 11px;
+  color: var(--ink-faint);
+}
+
+/* 输出区：推演结果 */
+.jf-result-header {
+  padding: 14px 16px;
+  background: var(--ink-strong);
+  color: var(--paper-bg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+[data-theme="slate"] .jf-result-header {
+  background: #100f0e;
+  color: #f0ebe1;
+  border-bottom: 1px solid var(--line-hairline);
+}
+
+.jf-result-header__title {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.jf-zone-pill {
+  padding: 3px 9px;
+  font-size: 11.5px;
+  font-weight: 700;
+  border-radius: var(--radius);
+  letter-spacing: 0.04em;
+}
+
+.jf-zone-pill--yin { background: #2c4a70; color: #f6f2e9; }
+.jf-zone-pill--neutral { background: #2c6452; color: #f6f2e9; }
+.jf-zone-pill--yang { background: #a8321f; color: #f6f2e9; }
+.jf-zone-pill--yinxu { background: #8f4a24; color: #f6f2e9; }
+
+/* 警示横幅 */
+.jf-alerts {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.jf-alert {
+  padding: 9px 11px;
+  font-size: 12px;
+  line-height: 1.55;
+  border-left: 3px solid var(--vermilion);
+  background: var(--vermilion-soft);
+  color: var(--ink-strong);
+}
+
+.jf-alert--warn {
+  border-left-color: var(--amber);
+  background: var(--amber-soft);
+}
+
+.jf-alert--info {
+  border-left-color: var(--indigo);
+  background: var(--indigo-soft);
+}
+
+.jf-alert strong {
+  color: var(--vermilion);
+}
+
+.jf-alert--warn strong {
+  color: var(--amber);
+}
+
+/* 大局摘要指标网格 */
+.jf-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.jf-metric {
+  padding: 9px 10px;
+  background: var(--paper-surface);
+  border: 1px solid var(--line-hairline);
+}
+
+.jf-metric__label {
+  font-size: 11px;
+  color: var(--ink-muted);
+  margin-bottom: 2px;
+}
+
+.jf-metric__val {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-strong);
+}
+
+/* 渠道占比条 */
+.jf-channel-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.jf-bar-row {
+  display: grid;
+  grid-template-columns: 78px 1fr 34px;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+}
+
+.jf-bar-track {
+  height: 7px;
+  background: var(--paper-surface);
+  border: 1px solid var(--line-hairline);
+  overflow: hidden;
+}
+
+.jf-bar-fill {
+  height: 100%;
+  background: var(--ink-strong);
+  transition: width 0.25s ease;
+}
+
+.jf-bar-fill--dominant {
+  background: var(--vermilion);
+}
+
+/* 主方卡片 */
+.jf-formula-card {
+  padding: 13px 14px;
+  background: var(--paper-bg);
+  border: 1px solid var(--line-strong);
+  margin-bottom: 12px;
+}
+
+.jf-formula-name {
+  margin: 0 0 4px;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--vermilion);
+}
+
+.jf-formula-meta {
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-bottom: 10px;
+}
+
+.jf-herb-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin: 10px 0;
+}
+
+.jf-herb-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 8px;
+  background: var(--paper-elevated);
+  border: 1px solid var(--line-hairline);
+  font-size: 12px;
+}
+
+.jf-herb-left {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.jf-herb-name {
+  font-weight: 600;
+  color: var(--ink-strong);
+}
+
+.jf-nature {
+  font-size: 10px;
+  padding: 1px 4px;
+  border-radius: 2px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.jf-nature--hot { background: var(--vermilion-soft); color: var(--vermilion); }
+.jf-nature--neutral { background: var(--jade-soft); color: var(--jade); }
+.jf-nature--cold { background: var(--indigo-soft); color: var(--indigo); }
+
+.jf-herb-dose {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.jf-herb-note {
+  font-size: 11px;
+  color: var(--ink-faint);
+  margin-top: 2px;
+}
+
+/* 推理链 */
+.jf-logic-list {
+  margin: 0;
+  padding-left: 17px;
+  font-size: 12.5px;
+  color: var(--ink-body);
+}
+
+.jf-logic-list li {
+  margin-bottom: 4px;
+}
+
+.jf-empty {
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+
+.jf-empty strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  color: var(--ink-strong);
+  margin-bottom: 6px;
+}
+
+.jf-footer-note {
+  margin-top: 14px;
+  padding: 10px 12px;
+  background: var(--paper-surface);
+  border: 1px solid var(--line-hairline);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  line-height: 1.6;
+}
+
+.jf-toast {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  background: var(--ink-strong);
+  color: var(--paper-bg);
+  padding: 8px 14px;
+  font-size: 12px;
+  border-radius: var(--radius);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(6px);
+  transition: all 0.2s ease;
+  z-index: 99;
+}
+
+.jf-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media screen and (max-width: 900px) {
+  .jf-grid {
+    grid-template-columns: 1fr;
+  }
+  .jf-panel--sticky {
+    position: static;
+  }
+}
+
+@media screen and (max-width: 560px) {
+  .jf-app {
+    padding: 12px 10px 22px;
+  }
+  .jf-tongue-grid {
+    grid-template-columns: 1fr;
+  }
+  .jf-herb-list {
+    grid-template-columns: 1fr;
+  }
+  .jf-summary-grid {
+    grid-template-columns: 1fr;
+  }
+}

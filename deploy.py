@@ -38,6 +38,7 @@ DEFAULT_CATEGORY_ORDER = [
     "人生周报",
     "人生成长",
     "健康生活",
+    "经方医学",
     "历史社会",
     "哲学思考",
     "商业科技",
@@ -131,10 +132,15 @@ def update_index_counts(categories: list[tuple[str, list[Path]]], total: int) ->
     cat_counts = {cat: len(files) for cat, files in categories}
     cat_total = len(categories)
 
-    # 1. 顶部眉栏
+    # 1. 顶部眉栏与专题副标题
     text = re.sub(
         r"共收录 \d+ 篇笔记 · \d+ 个专题",
         f"共收录 {total} 篇笔记 · {cat_total} 个专题",
+        text,
+    )
+    text = re.sub(
+        r"按主题系统浏览全部 \d+ 个分类",
+        f"按主题系统浏览全部 {cat_total} 个分类",
         text,
     )
 

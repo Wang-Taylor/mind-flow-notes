@@ -56,9 +56,54 @@
     });
   }
 
+  function enhanceJingfangEmbed() {
+    var frame = document.getElementById("jingfang-model-frame");
+    if (!frame || frame.dataset.mfBound === "1") return;
+    frame.dataset.mfBound = "1";
+
+    function pushTheme() {
+      var scheme = document.body.getAttribute("data-md-color-scheme") || "default";
+      try {
+        frame.contentWindow.postMessage({ type: "mindflow-theme", scheme: scheme }, "*");
+      } catch (_) {}
+    }
+
+    frame.addEventListener("load", pushTheme);
+    pushTheme();
+
+    if (!window.__mfJingfangListenersBound) {
+      window.__mfJingfangListenersBound = true;
+      var obs = new MutationObserver(function (mutations) {
+        for (var i = 0; i < mutations.length; i++) {
+          if (mutations[i].attributeName === "data-md-color-scheme") {
+            var cur = document.getElementById("jingfang-model-frame");
+            if (cur && cur.contentWindow) {
+              var scheme = document.body.getAttribute("data-md-color-scheme") || "default";
+              try {
+                cur.contentWindow.postMessage({ type: "mindflow-theme", scheme: scheme }, "*");
+              } catch (_) {}
+            }
+            break;
+          }
+        }
+      });
+      obs.observe(document.body, { attributes: true, attributeFilter: ["data-md-color-scheme"] });
+
+      window.addEventListener("message", function (ev) {
+        if (ev.data && ev.data.type === "jingfang-resize" && typeof ev.data.height === "number") {
+          var cur = document.getElementById("jingfang-model-frame");
+          if (cur) {
+            cur.style.height = Math.max(ev.data.height + 24, 920) + "px";
+          }
+        }
+      });
+    }
+  }
+
   function init() {
     enhanceSidebarCounts();
     enhanceHeroSearch();
+    enhanceJingfangEmbed();
   }
 
   if (typeof document$ !== "undefined" && document$.subscribe) {
